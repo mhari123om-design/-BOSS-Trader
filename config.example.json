@@ -11,11 +11,13 @@
   "max_daily_profit_inr": 30,
   "product": "I",
   "watchlist": [
+    {"name": "SUZLON", "instrument_key": "NSE_EQ|INE040H01021"},
+    {"name": "IDEA", "instrument_key": "NSE_EQ|INE669E01016"},
+    {"name": "YESBANK", "instrument_key": "NSE_EQ|INE528G01035"},
+    {"name": "TRIDENT", "instrument_key": "NSE_EQ|INE064C01022"},
+    {"name": "IDFCFIRSTB", "instrument_key": "NSE_EQ|INE092T01019"},
+    {"name": "NHPC", "instrument_key": "NSE_EQ|INE848E01016"},
     {"name": "RELIANCE", "instrument_key": "NSE_EQ|INE002A01018"},
-    {"name": "TCS", "instrument_key": "NSE_EQ|INE467B01029"},
-    {"name": "INFY", "instrument_key": "NSE_EQ|INE009A01021"},
-    {"name": "HDFCBANK", "instrument_key": "NSE_EQ|INE040A01034"},
-    {"name": "ICICIBANK", "instrument_key": "NSE_EQ|INE090A01021"},
-    {"name": "SBIN", "instrument_key": "NSE_EQ|INE062A01020"}
+    {"name": "TCS", "instrument_key": "NSE_EQ|INE467B01029"}
   ]
 }

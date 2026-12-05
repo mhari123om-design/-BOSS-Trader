@@ -148,6 +148,9 @@ class PaperBroker:
         base = {
             "RELIANCE": 2900.0, "TCS": 3900.0, "INFY": 1500.0,
             "HDFCBANK": 1550.0, "ICICIBANK": 1100.0, "SBIN": 820.0,
+            "SUZLON": 65.0, "IDEA": 14.0, "YESBANK": 21.0,
+            "NHPC": 85.0, "TRIDENT": 35.0, "IDFCFIRSTB": 72.0,
+            "IRFC": 135.0, "PNB": 110.0, "BANKBARODA": 250.0,
         }
         t = time.time()
         for w in watchlist:
@@ -518,10 +521,11 @@ class BossTraderApp:
         return True
 
     def pick_symbol(self, prices):
-        # choose highest momentum vs previous price snapshot
+        # choose highest momentum vs previous price snapshot,
+        # but ONLY among stocks affordable with the fixed daily amount (qty >= 1)
         prev = getattr(self, "_prev_prices", {}) or {}
-        best_name = None
-        best_score = -9999
+        amt = float(self.cfg.get("daily_amount_inr", 100))
+        candidates = []
         for w in self.cfg.get("watchlist", []):
             name = w["name"]
             p = prices.get(name)
@@ -529,15 +533,13 @@ class BossTraderApp:
                 continue
             pr = prev.get(name, p)
             score = ((p - pr) / pr) * 100.0 if pr else 0.0
-            # prefer positive momentum; if all negative pick least negative
-            if best_name is None or score > best_score:
-                best_name = name
-                best_score = score
-        # fallback to first
-        if not best_name and self.cfg.get("watchlist"):
-            best_name = self.cfg["watchlist"][0]["name"]
-            best_score = 0.0
-        return best_name, best_score
+            candidates.append((name, score, p))
+        affordable = [c for c in candidates if c[2] <= amt]
+        pool = affordable if affordable else candidates
+        if not pool:
+            return None, 0.0
+        best = max(pool, key=lambda c: c[1])
+        return best[0], best[1]
 
     def calc_qty(self, price):
         amt = float(self.cfg.get("daily_amount_inr", 100))
@@ -588,6 +590,10 @@ class BossTraderApp:
                 # if no open position, enter
                 if self.position is None:
                     symbol, score = self.pick_symbol(prices)
+                    if not symbol:
+                        self.log("No valid stock in watchlist. Check config.json.")
+                        time.sleep(5)
+                        continue
                     # find instrument key
                     instrument_key = None
                     for w in self.cfg.get("watchlist", []):
@@ -600,7 +606,10 @@ class BossTraderApp:
                         continue
                     qty = self.calc_qty(price)
                     if qty < 1:
-                        self.log(f"Amount INR {self.cfg.get('daily_amount_inr')} too small for {symbol} @ {price:.2f}. Need at least 1 share.")
+                        self.log(
+                            f"INR {self.cfg.get('daily_amount_inr')} is too small for {symbol} @ {price:.2f} "
+                            f"(1 share costs more). Add cheaper stocks to config.json watchlist or increase amount."
+                        )
                         time.sleep(10)
                         continue
                     self.place_buy(symbol, instrument_key, qty, price, mode)
