@@ -1,0 +1,21 @@
+{
+  "mode": "PAPER",
+  "api_key": "",
+  "api_secret": "",
+  "redirect_uri": "http://127.0.0.1:5000/callback",
+  "access_token": "",
+  "daily_amount_inr": 100,
+  "target_profit_pct": 0.8,
+  "stop_loss_pct": 0.4,
+  "max_daily_loss_inr": 50,
+  "max_daily_profit_inr": 30,
+  "product": "I",
+  "watchlist": [
+    {"name": "RELIANCE", "instrument_key": "NSE_EQ|INE002A01018"},
+    {"name": "TCS", "instrument_key": "NSE_EQ|INE467B01029"},
+    {"name": "INFY", "instrument_key": "NSE_EQ|INE009A01021"},
+    {"name": "HDFCBANK", "instrument_key": "NSE_EQ|INE040A01034"},
+    {"name": "ICICIBANK", "instrument_key": "NSE_EQ|INE090A01021"},
+    {"name": "SBIN", "instrument_key": "NSE_EQ|INE062A01020"}
+  ]
+}

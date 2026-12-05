@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local secrets / personal data (DO NOT COMMIT)
+config.json
+trade_log.csv
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
