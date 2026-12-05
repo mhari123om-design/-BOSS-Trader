@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BOSS TRADER — Auto Trading Dashboard</title>
+<meta name="description" content="Lightweight Upstox desktop trader with a live paper-trading dashboard. Yellow + green. Fast, local, no bloat." />
+<link rel="icon" href="../logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">B</div>
+    <div>
+      <div class="brand-name">BOSS<span>TRADER</span></div>
+      <div class="brand-sub">Upstox • fixed amount • auto cycle</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <span class="pill" id="modePill">PAPER</span>
+    <a class="ghost-btn" href="https://github.com/mhari123om-design/-BOSS-Trader" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="tag">⚡ Light desktop app • runs on any PC</span>
+      <h1>Trade <span class="grad">smart</span>.<br />Stay <span class="grad-2">light</span>.</h1>
+      <p>
+        Fixed daily amount, momentum-based pick, automatic buy &amp; sell cycle,
+        hard risk limits. This dashboard is a <b>paper-trading demo</b> — the real
+        orders run through the desktop app and Upstox API.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#dashboard">Open Dashboard</a>
+        <a class="btn line" href="#quickstart">Quick Start</a>
+      </div>
+      <div class="disclaimer-inline">⚠️ No strategy guarantees profit. Trade only what you can afford to lose.</div>
+    </div>
+    <div class="hero-card">
+      <div class="spark-head">
+        <span>Equity curve (demo)</span>
+        <span class="dot-live">● LIVE SIM</span>
+      </div>
+      <canvas id="equityChart" width="520" height="220"></canvas>
+      <div class="hero-stats">
+        <div><small>Balance</small><strong id="heroBalance">₹5,000.00</strong></div>
+        <div><small>Day P/L</small><strong id="heroPnl" class="up">₹0.00</strong></div>
+        <div><small>Trades</small><strong id="heroTrades">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="dashboard">
+    <div class="panel controls">
+      <div class="panel-head">
+        <h2>Control Room</h2>
+        <span class="chip" id="statusChip">IDLE</span>
+      </div>
+
+      <label class="field">
+        <span>Fixed amount per trade (₹)</span>
+        <input id="amount" type="number" min="10" step="10" value="100" />
+      </label>
+      <div class="two">
+        <label class="field">
+          <span>Target %</span>
+          <input id="target" type="number" min="0.1" step="0.1" value="0.8" />
+        </label>
+        <label class="field">
+          <span>Stop loss %</span>
+          <input id="sl" type="number" min="0.1" step="0.1" value="0.4" />
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button id="startBtn" class="btn primary wide">▶ Start Auto</button>
+        <button id="stopBtn" class="btn danger wide" disabled>■ Stop</button>
+      </div>
+      <button id="resetBtn" class="btn line wide">↻ Reset Demo</button>
+
+      <div class="mini-stats">
+        <div class="mini"><small>Day P/L</small><b id="dayPnl">₹0.00</b></div>
+        <div class="mini"><small>Trades</small><b id="trades">0</b></div>
+        <div class="mini"><small>Win rate</small><b id="winRate">—</b></div>
+        <div class="mini"><small>Position</small><b id="position">None</b></div>
+      </div>
+    </div>
+
+    <div class="panel watch">
+      <div class="panel-head">
+        <h2>Watchlist</h2>
+        <button id="refreshBtn" class="chip-btn">↻ Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Symbol</th><th>LTP</th><th>Momentum</th><th>Trend</th><th>Signal</th></tr>
+          </thead>
+          <tbody id="watchBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel log-panel">
+      <div class="panel-head">
+        <h2>Activity Log</h2>
+        <button id="clearLog" class="chip-btn">Clear</button>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+
+  <section id="quickstart" class="quickstart">
+    <h2>Run it in <span class="grad">3 steps</span></h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Download</h3>
+        <p>Download the ZIP from GitHub or <code>git clone</code> the repo.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Launch</h3>
+        <p>Double-click <code>run_boss_trader.bat</code>. It installs what it needs.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Test small</h3>
+        <p>Start in <b>PAPER</b> mode. Only use REAL after you understand the risk.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>BOSS TRADER • MIT License • Built for learning &amp; paper trading</div>
+  <div class="foot-note">Not financial advice. Markets can lose money.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

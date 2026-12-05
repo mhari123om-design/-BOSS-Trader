@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import shutil
 import threading
@@ -18,6 +18,18 @@ CONFIG_EXAMPLE_PATH = os.path.join(APP_DIR, "config.example.json")
 LOG_PATH = os.path.join(APP_DIR, "trade_log.csv")
 
 UPSTOX_BASE = "https://api.upstox.com/v2"
+
+# ---- Theme (trendy yellow + green) ----
+BG = "#0a0f0b"
+PANEL = "#111a14"
+PANEL_2 = "#16211a"
+YELLOW = "#ffd400"
+YELLOW_SOFT = "#f5c518"
+GREEN = "#22c55e"
+GREEN_DARK = "#15803d"
+RED = "#ef4444"
+TEXT = "#e9f5ec"
+MUTED = "#94b3a1"
 
 
 def load_config():
@@ -199,7 +211,7 @@ class BossTraderApp:
         self.root.title("BOSS Trader - Upstox (INR)")
         self.root.geometry("980x700")
         self.root.minsize(900, 640)
-        self.root.configure(bg="#14181c")
+        self.root.configure(bg=BG)
 
         # icon/logo
         logo_path = os.path.join(APP_DIR, "logo.png")
@@ -217,19 +229,30 @@ class BossTraderApp:
             style.theme_use("clam")
         except Exception:
             pass
-        style.configure("TFrame", background="#14181c")
-        style.configure("TLabel", background="#14181c", foreground="#f3f4f6")
-        style.configure("Header.TLabel", font=("Segoe UI", 16, "bold"), foreground="#f5c518")
-        style.configure("Sub.TLabel", font=("Segoe UI", 9), foreground="#cbd5e1")
-        style.configure("TButton", font=("Segoe UI", 9, "bold"))
-        style.configure("TLabelframe", background="#14181c", foreground="#f5c518")
-        style.configure("TLabelframe.Label", background="#14181c", foreground="#f5c518")
-        style.configure("TCheckbutton", background="#14181c", foreground="#f3f4f6")
+        style.configure("TFrame", background=BG)
+        style.configure("TLabel", background=BG, foreground=TEXT)
+        style.configure("Header.TLabel", font=("Segoe UI", 18, "bold"), foreground=YELLOW)
+        style.configure("Sub.TLabel", font=("Segoe UI", 9), foreground=MUTED)
+        style.configure("TButton", font=("Segoe UI", 9, "bold"), padding=6)
+        style.configure("TLabelframe", background=BG, foreground=YELLOW, bordercolor="#24352a")
+        style.configure("TLabelframe.Label", background=BG, foreground=YELLOW, font=("Segoe UI", 9, "bold"))
+        style.configure("TCheckbutton", background=BG, foreground=TEXT)
+        style.configure("TRadiobutton", background=BG, foreground=TEXT)
+        style.configure("TEntry", fieldbackground=PANEL_2, foreground=TEXT, insertcolor=TEXT)
+        style.configure("Treeview", background=PANEL, fieldbackground=PANEL, foreground=TEXT, rowheight=26, borderwidth=0)
+        style.configure("Treeview.Heading", background=PANEL_2, foreground=YELLOW, font=("Segoe UI", 9, "bold"))
+        style.map("Treeview", background=[("selected", GREEN_DARK)], foreground=[("selected", "#ffffff")])
+        style.configure("Accent.TButton", background=GREEN, foreground="#04140a")
+        style.map("Accent.TButton", background=[("active", YELLOW), ("disabled", "#2a3a30")])
+        style.configure("Danger.TButton", background="#3a1a1a", foreground=RED)
+        style.map("Danger.TButton", background=[("active", RED), ("disabled", "#2a3a30")])
+        style.configure("Gold.TButton", background=YELLOW, foreground="#141000")
+        style.map("Gold.TButton", background=[("active", GREEN), ("disabled", "#2a3a30")])
 
         top = ttk.Frame(self.root, padding=10)
         top.pack(fill="x")
         if self.logo_img:
-            tk.Label(top, image=self.logo_img, bg="#14181c").pack(side="left", padx=(0, 10))
+            tk.Label(top, image=self.logo_img, bg=BG).pack(side="left", padx=(0, 10))
         title_box = ttk.Frame(top)
         title_box.pack(side="left", fill="x")
         ttk.Label(title_box, text="BOSS TRADER", style="Header.TLabel").pack(anchor="w")
@@ -314,15 +337,17 @@ class BossTraderApp:
             self.tree.heading(col, text=col.upper())
             self.tree.column(col, width=w, anchor="w")
         self.tree.pack(fill="both", expand=True)
+        self.tree.tag_configure("pick", background="#123322", foreground=GREEN)
+        self.tree.tag_configure("neg", foreground="#fca5a5")
 
         # Controls & stats
         ctrl = ttk.LabelFrame(right, text="Control", padding=10)
         ctrl.pack(fill="x")
-        self.start_btn = ttk.Button(ctrl, text="START AUTO", command=self.start)
+        self.start_btn = ttk.Button(ctrl, text="▶  START AUTO", command=self.start, style="Accent.TButton")
         self.start_btn.pack(fill="x")
-        self.stop_btn = ttk.Button(ctrl, text="STOP", command=self.stop, state="disabled")
+        self.stop_btn = ttk.Button(ctrl, text="■  STOP", command=self.stop, state="disabled", style="Danger.TButton")
         self.stop_btn.pack(fill="x", pady=4)
-        ttk.Button(ctrl, text="Manual Refresh Prices", command=self.refresh_prices).pack(fill="x")
+        ttk.Button(ctrl, text="↻  Refresh Prices", command=self.refresh_prices, style="Gold.TButton").pack(fill="x")
         ttk.Button(ctrl, text="Sell Open Position Now", command=self.manual_sell).pack(fill="x", pady=4)
 
         stats = ttk.LabelFrame(right, text="Today", padding=10)
@@ -331,7 +356,7 @@ class BossTraderApp:
         self.trades_var = tk.StringVar(value="0")
         self.pos_var = tk.StringVar(value="None")
         self.pick_var = tk.StringVar(value="-")
-        self._stat_row(stats, "Day P/L (INR):", self.pnl_var)
+        self.pnl_lbl = self._stat_row(stats, "Day P/L (INR):", self.pnl_var)
         self._stat_row(stats, "Trades:", self.trades_var)
         self._stat_row(stats, "Open position:", self.pos_var)
         self._stat_row(stats, "Last pick:", self.pick_var)
@@ -339,19 +364,19 @@ class BossTraderApp:
         note = ttk.LabelFrame(right, text="Safety note", padding=10)
         note.pack(fill="both", expand=True, pady=(10, 0))
         msg = (
-            "• No app can guarantee daily profit.\n"
-            "• REAL mode places actual Upstox orders.\n"
-            "• Start in PAPER mode first.\n"
-            "• Uses fixed amount (INR 100 default).\n"
-            "• Auto-stops at max daily loss/profit.\n"
-            "• You are responsible for trades/taxes."
+            "â€¢ No app can guarantee daily profit.\n"
+            "â€¢ REAL mode places actual Upstox orders.\n"
+            "â€¢ Start in PAPER mode first.\n"
+            "â€¢ Uses fixed amount (INR 100 default).\n"
+            "â€¢ Auto-stops at max daily loss/profit.\n"
+            "â€¢ You are responsible for trades/taxes."
         )
-        tk.Label(note, text=msg, justify="left", bg="#14181c", fg="#e5e7eb", anchor="nw").pack(fill="both", expand=True)
+        tk.Label(note, text=msg, justify="left", bg=BG, fg=TEXT, anchor="nw").pack(fill="both", expand=True)
 
         # Log
         logf = ttk.LabelFrame(left, text="Log", padding=10)
         logf.pack(fill="both", expand=False, pady=(10, 0))
-        self.log_box = scrolledtext.ScrolledText(logf, height=10, bg="#0f1317", fg="#d1d5db", insertbackground="white")
+        self.log_box = scrolledtext.ScrolledText(logf, height=10, bg="#070c08", fg="#b9d6c4", insertbackground=GREEN)
         self.log_box.pack(fill="both", expand=True)
         self.log("BOSS Trader ready. Default is PAPER mode. Real trading is risky and not guaranteed.")
 
@@ -359,7 +384,9 @@ class BossTraderApp:
         f = ttk.Frame(parent)
         f.pack(fill="x", pady=2)
         ttk.Label(f, text=label).pack(side="left")
-        ttk.Label(f, textvariable=var).pack(side="right")
+        val = tk.Label(f, textvariable=var, bg=BG, fg=YELLOW, font=("Segoe UI", 10, "bold"))
+        val.pack(side="right")
+        return val
 
     def log(self, msg):
         ts = now_str()
@@ -406,7 +433,7 @@ class BossTraderApp:
         dlg = tk.Toplevel(self.root)
         dlg.title("Enter auth code")
         dlg.geometry("520x140")
-        dlg.configure(bg="#14181c")
+        dlg.configure(bg=BG)
         ttk.Label(dlg, text="Paste the 'code' from redirect URL:").pack(anchor="w", padx=10, pady=(10, 4))
         code_var = tk.StringVar()
         ttk.Entry(dlg, textvariable=code_var, width=70).pack(padx=10, fill="x")
@@ -480,9 +507,13 @@ class BossTraderApp:
             best = max(positives, key=lambda x: x[2]) if positives else max(scored, key=lambda x: x[2])
         for name, p, score in scored:
             signal = ""
+            tags = ()
             if best and name == best[0]:
                 signal = "SELECTED (highest momentum)" if score > 0 else "SELECTED (least negative)"
-            self.tree.insert("", "end", values=(name, f"{p:.2f}" if p else "-", f"{score:+.3f}%", signal))
+                tags = ("pick",)
+            elif score < 0:
+                tags = ("neg",)
+            self.tree.insert("", "end", values=(name, f"{p:.2f}" if p else "-", f"{score:+.3f}%", signal), tags=tags)
         self._prev_prices = prices.copy()
         if best:
             self.pick_var.set(f"{best[0]} ({best[2]:+.3f}%)")
@@ -689,6 +720,10 @@ class BossTraderApp:
 
     def _refresh_stats(self):
         self.pnl_var.set(f"{self.day_pnl:.2f}")
+        try:
+            self.pnl_lbl.config(fg=GREEN if self.day_pnl >= 0 else RED)
+        except Exception:
+            pass
         self.trades_var.set(str(self.day_trades))
         if self.position:
             p = self.position
@@ -725,3 +760,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

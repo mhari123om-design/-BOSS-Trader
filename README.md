@@ -1,49 +1,169 @@
-﻿# BOSS TRADER (Upstox Desktop App)
+﻿# 🟡🟢 BOSS TRADER
 
-Lightweight Python desktop app for Upstox trading with a fixed daily amount (default INR 100).
+![BOSS TRADER banner](banner.png)
 
-## Important safety note (read this)
-- **No app can guarantee daily profit or "no negative" results.** Stock prices are unpredictable and losses are possible.
-- Start in **PAPER** mode first. REAL mode places actual orders on your Upstox account.
-- You are responsible for all trades, charges, and taxes.
+**Lightweight Upstox desktop auto-trader** — fixed daily amount, momentum-based stock pick, automatic BUY → monitor → SELL cycle, and hard risk limits. Comes with a **trendy yellow + green web dashboard** for paper-trading practice.
 
-## What it does
-- Desktop GUI (Tkinter) with BOSS logo.
-- Modes: **PAPER** (simulation) and **REAL** (Upstox).
-- Fixed amount per trade (default INR 100).
-- Watchlist-based auto picker: refreshes prices and selects the stock with strongest recent momentum.
-- Auto cycle: BUY -> monitor -> SELL on target/stop-loss/time exit -> repeat.
-- Risk controls: target profit %, stop loss %, max daily loss, max daily profit, manual stop/sell.
-- Saves settings to config.json and logs trades to 	rade_log.csv.
+![Python](https://img.shields.io/badge/Python-3.10%2B-ffd400?style=for-the-badge&logo=python&logoColor=0b1200)
+![Tkinter](https://img.shields.io/badge/GUI-Tkinter-22c55e?style=for-the-badge)
+![HTML/CSS/JS](https://img.shields.io/badge/Web-HTML%20%7C%20CSS%20%7C%20JS-ffd400?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
+![Mode](https://img.shields.io/badge/Default-PAPER-22c55e?style=for-the-badge)
 
-## Run
-1. Install Python 3.10+ (you already have Python).
-2. Make sure equests and pillow are installed:
-   `powershell
-   python -m pip install requests pillow
-   `
-3. Run:
-   `powershell
-   python app.py
-   `
-   Or double-click un_boss_trader.bat.
+---
 
-## Upstox REAL mode setup
-1. Create an Upstox developer app and get API Key and API Secret.
-2. Set Redirect URI to http://127.0.0.1:5000/callback (same in Upstox app and this app).
-3. In the app, enter API key/secret/redirect URI and click **Save Settings**.
-4. Click **Open Upstox Login**, log in, then copy the code from the redirected URL.
-5. Click **Paste Auth Code -> Get Token**. Token is saved to config.json.
-6. Switch to **REAL** mode and press **START AUTO**.
+## ⚠️ Read this first
 
-## Notes
-- Default watchlist uses NSE instrument keys for: RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN. You can edit config.json.
-- With INR 100, high-priced stocks may result in **0 quantity** (you can't buy a fraction of a share). Increase daily_amount_inr or add lower-priced stocks to the watchlist.
-- The app uses a simple momentum/exit-rule strategy for automation; it is **not a prediction guarantee**.
-- For best safety, test in PAPER mode during market hours and verify behavior before using REAL mode.
+> **No app, strategy, or AI can guarantee daily profit.** Stock markets are risky and you **can lose money**.
+> This project is for **learning and paper trading**. REAL mode places actual orders on your Upstox account — use it at your own risk, with money you can afford to lose. Nothing here is financial advice.
 
+---
 
-## GitHub par dalne se pehle
-- \config.json\ aur \	rade_log.csv\ commit mat karo (already .gitignore me hain).
-- \config.example.json\ ko copy karke \config.json\ banao aur apni keys bharo.
+## ✨ Features
 
+| | |
+|---|---|
+| 🪶 **Ultra light** | Pure Python + Tkinter desktop app. No Electron, no browser engine. |
+| 💰 **Fixed amount** | Puts the same amount (default **₹100**) into each trade cycle. |
+| 🧠 **Auto pick** | Refreshes prices and picks the strongest momentum stock that is **affordable** with your amount. |
+| 🔁 **Auto cycle** | BUY → hold → SELL on target / stop-loss / time exit → repeat. |
+| 🛑 **Risk limits** | Target %, stop-loss %, max daily loss, max daily profit, manual STOP, instant sell. |
+| 🧪 **PAPER mode** | Full simulation by default — no real money, no API needed. |
+| 🔌 **Upstox API** | Login → auth code → access token → real order placement (v2 API). |
+| 🖥️ **Web dashboard** | `web/` folder: yellow-green demo UI with live simulated trading + equity chart. |
+| 📝 **Logging** | Settings in `config.json`, trades/P&L in `trade_log.csv` (both git-ignored). |
+
+---
+
+## 🚀 Quick Start (desktop app)
+
+### Option 1 — ZIP (easiest)
+1. Click the green **`Code`** button → **Download ZIP**
+2. Extract the folder
+3. Double-click **`run_boss_trader.bat`**
+
+The launcher checks Python, installs missing packages, and opens the app.
+
+### Option 2 — Git clone
+```powershell
+git clone https://github.com/mhari123om-design/-BOSS-Trader.git
+cd -- -BOSS-Trader        # leading dash: use  cd .\-BOSS-Trader
+.\run_boss_trader.bat
+```
+
+### Option 3 — Manual
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+
+**Requirements:** Python 3.10+, `requests`, `Pillow`, internet for live quotes.
+
+**First run:** in the app choose **PAPER** → press **▶ START AUTO**. A `config.json` is created automatically from `config.example.json`.
+
+---
+
+## 🌐 Web dashboard (demo)
+
+A modern yellow + green landing page + paper-trading simulator, pure HTML/CSS/JS (no build step, no CDN):
+
+```powershell
+start web/index.html
+```
+
+Or open `web/index.html` in any browser. It simulates the same logic: affordable momentum pick, target/stop-loss/time exit, equity curve, win rate, activity log. State saves in `localStorage`.
+
+---
+
+## 🔑 Upstox REAL mode setup
+
+1. Create an app in the **Upstox Developer** portal.
+2. Set the Redirect URI to `http://127.0.0.1:5000/callback` (must match in both places).
+3. In the app, fill **API Key**, **API Secret**, **Redirect URI** → **Save Settings**.
+4. Click **Open Upstox Login** → log in → copy the `code` from the redirected URL.
+5. Click **Paste Auth Code → Get Token**.
+6. Switch mode to **REAL** → **▶ START AUTO** (confirmation dialog appears).
+
+> Tip: start with PAPER for at least a few sessions. REAL mode uses market orders — actual fills and charges will differ from the displayed LTP.
+
+---
+
+## ⚙️ Configuration (`config.json`)
+
+| Key | Meaning | Default |
+|---|---|---|
+| `mode` | `PAPER` or `REAL` | `PAPER` |
+| `daily_amount_inr` | Amount per trade cycle | `100` |
+| `target_profit_pct` | Sell when profit ≥ this % | `0.8` |
+| `stop_loss_pct` | Exit when loss ≥ this % | `0.4` |
+| `max_daily_loss_inr` | Auto-stop after this loss | `50` |
+| `max_daily_profit_inr` | Auto-stop after this profit | `30` |
+| `product` | Upstox product (`I` = intraday) | `I` |
+| `watchlist` | Symbols + Upstox instrument keys | 8 NSE stocks |
+| `api_key` / `api_secret` / `access_token` | Your Upstox credentials | empty |
+
+**₹100 note:** if a stock costs more than your amount, quantity becomes `0`. The picker automatically skips such stocks; add cheaper symbols (e.g. `SUZLON`, `IDEA`, `YESBANK`) or increase the amount.
+
+---
+
+## 📁 Project structure
+
+```
+BOSS-Trader/
+├── app.py                  # desktop app (Tkinter) — UI, strategy, risk engine
+├── config.example.json     # safe template
+├── logo.png                # app icon
+├── banner.png              # README banner
+├── run_boss_trader.bat     # one-click launcher (auto-installs deps)
+├── requirements.txt
+├── make_logo.py            # regenerates logo.png
+├── make_banner.py          # regenerates banner.png
+├── smoke_test.py           # quick UI/logic smoke test
+├── integration_test.py     # paper buy→sell→PnL test
+├── web/
+│   ├── index.html          # dashboard + landing page
+│   ├── style.css           # yellow/green theme
+│   └── script.js           # paper-trading simulator
+└── LICENSE                 # MIT
+```
+
+---
+
+## 🧪 Tests
+
+```powershell
+python smoke_test.py         # UI builds, prices, picker, qty calc
+python integration_test.py   # paper BUY → SELL → PnL + log file
+node --check web/script.js   # JS syntax (needs Node.js)
+```
+
+---
+
+## 🎨 Theme
+
+| Token | Color | Use |
+|---|---|---|
+| `--yellow` | `#ffd400` | Primary accent, headings, CTA |
+| `--green` | `#22c55e` | Profit, success, highlights |
+| `--red` | `#ef4444` | Loss / danger |
+| `--bg` | `#070c08` | Background |
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/your-idea`
+3. Commit: `git commit -m "Add your idea"`
+4. Push: `git push origin feature/your-idea`
+5. Open a Pull Request
+
+Ideas welcome: better strategies, more brokers, backtesting, charts, packing to `.exe`.
+
+---
+
+## 📜 License
+
+MIT — see [LICENSE](LICENSE).
+
+**Disclaimer:** BOSS TRADER is an educational project. Trading involves substantial risk of loss. The authors are not responsible for any financial losses, missed profits, or order failures. Verify everything in PAPER mode first.
