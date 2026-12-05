@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import threading
 import time
 import webbrowser
@@ -13,12 +14,20 @@ from PIL import Image, ImageTk
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(APP_DIR, "config.json")
+CONFIG_EXAMPLE_PATH = os.path.join(APP_DIR, "config.example.json")
 LOG_PATH = os.path.join(APP_DIR, "trade_log.csv")
 
 UPSTOX_BASE = "https://api.upstox.com/v2"
 
 
 def load_config():
+    # Fresh clone from GitHub has no config.json (it holds secrets) -> create from example
+    if not os.path.exists(CONFIG_PATH):
+        if os.path.exists(CONFIG_EXAMPLE_PATH):
+            shutil.copyfile(CONFIG_EXAMPLE_PATH, CONFIG_PATH)
+        else:
+            with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+                json.dump({"mode": "PAPER", "daily_amount_inr": 100, "watchlist": []}, f, indent=2)
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
