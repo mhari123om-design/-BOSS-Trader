@@ -10,6 +10,11 @@
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
 ![Mode](https://img.shields.io/badge/Default-PAPER-22c55e?style=for-the-badge)
 
+### 👤 Connect & Share
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/your-profile)
+[![Share project](https://img.shields.io/badge/Share%20this%20project-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fmhari123om-design%2F-BOSS-Trader)
+
 ---
 
 ## ⚠️ Read this first

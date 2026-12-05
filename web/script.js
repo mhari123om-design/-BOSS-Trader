@@ -18,6 +18,10 @@ const MAX_DAILY_LOSS = 50;
 const MAX_DAILY_PROFIT = 30;
 const HOLD_SECONDS = 20; // demo speed
 
+/* 🔗 Apna LinkedIn profile URL yahan daalo (ek jagah change = sab jagah) */
+const LINKEDIN_PROFILE = "https://www.linkedin.com/in/your-profile";
+const PROJECT_URL = "https://github.com/mhari123om-design/-BOSS-Trader";
+
 const state = {
   prices: {},
   history: {},
@@ -348,6 +352,19 @@ document.addEventListener("DOMContentLoaded", () => {
   $("resetBtn").addEventListener("click", resetDemo);
   $("clearLog").addEventListener("click", () => ($("log").innerHTML = ""));
   $("refreshBtn").addEventListener("click", () => { tick(); log("Prices refreshed.", "muted"); });
+
+  // LinkedIn: profile link + one-click share
+  const liProfile = $("liProfile");
+  if (liProfile) liProfile.href = LINKEDIN_PROFILE;
+  const shareBtn = $("shareLinkedIn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", () => {
+      const page = location.protocol.startsWith("http") ? location.href : PROJECT_URL;
+      const url = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(page);
+      window.open(url, "linkedin-share", "width=680,height=700,noopener");
+      log("LinkedIn share window opened.", "muted");
+    });
+  }
 
   setInterval(() => {
     tick();
