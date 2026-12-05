@@ -12,7 +12,7 @@
 
 ### 👤 Connect & Share
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/your-profile)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hariom%20Mishra-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mr-hariom-mishra-51a9332a8/)
 [![Share project](https://img.shields.io/badge/Share%20this%20project-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fmhari123om-design%2F-BOSS-Trader)
 
 ---
@@ -170,5 +170,11 @@ Ideas welcome: better strategies, more brokers, backtesting, charts, packing to 
 ## 📜 License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Hariom Mishra** — [LinkedIn](https://www.linkedin.com/in/mr-hariom-mishra-51a9332a8/) · [GitHub](https://github.com/mhari123om-design)
 
 **Disclaimer:** BOSS TRADER is an educational project. Trading involves substantial risk of loss. The authors are not responsible for any financial losses, missed profits, or order failures. Verify everything in PAPER mode first.

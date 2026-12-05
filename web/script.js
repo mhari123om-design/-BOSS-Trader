@@ -19,7 +19,7 @@ const MAX_DAILY_PROFIT = 30;
 const HOLD_SECONDS = 20; // demo speed
 
 /* 🔗 Apna LinkedIn profile URL yahan daalo (ek jagah change = sab jagah) */
-const LINKEDIN_PROFILE = "https://www.linkedin.com/in/your-profile";
+const LINKEDIN_PROFILE = "https://www.linkedin.com/in/mr-hariom-mishra-51a9332a8/";
 const PROJECT_URL = "https://github.com/mhari123om-design/-BOSS-Trader";
 
 const state = {
